@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Road</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header -->
+        <div class="game-header">
+            <h1 class="game-title">CHICKEN R<span class="golden-egg-letter">🥚</span>AD</h1>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board">
+            <div class="road-container">
+                <div class="road" id="gameRoad">
+                    <!-- Screen 1: Start + 3x + 6x -->
+                    <div class="game-screen screen-1 active">
+                        <!-- Start Lane -->
+                        <div class="lane start-lane lane-start">
+                            <div class="start-door"></div>
+                            <div class="diamond">💎</div>
+                            <div class="chicken" id="chicken">
+                                <img src="https://i.postimg.cc/KYcFh13X/i-5.webp" alt="Chicken" class="chicken-img">
+                            </div>
+                            <div class="manhole"></div>
+                        </div>
+                        
+                        <!-- Vertical divider -->
+                        <div class="vertical-divider"></div>
+                        
+                        <!-- 3x Lane -->
+                        <div class="lane multiplier-lane lane-3x">
+                            <div class="diamond">💎</div>
+                            <div class="multiplier-circle" data-multiplier="3">3x</div>
+                            <div class="manhole"></div>
+                        </div>
+                        
+                        <!-- Vertical divider -->
+                        <div class="vertical-divider"></div>
+                        
+                        <!-- 6x Lane -->
+                        <div class="lane multiplier-lane lane-6x">
+                            <div class="diamond">💎</div>
+                            <div class="multiplier-circle" data-multiplier="6">6x</div>
+                            <div class="manhole"></div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 2: 3x + 6x + 9x -->
+                    <div class="game-screen screen-2">
+                        <!-- 6x Lane -->
+                        <div class="lane multiplier-lane lane-6x">
+                            <div class="diamond">💎</div>
+                            <div class="multiplier-circle" data-multiplier="6">6x</div>
+                            <div class="manhole"></div>
+                        </div>
+                        
+                        <!-- Vertical divider -->
+                        <div class="vertical-divider"></div>
+                        
+                        <!-- 9x Lane -->
+                        <div class="lane multiplier-lane lane-9x">
+                            <div class="diamond">💎</div>
+                            <div class="multiplier-circle" data-multiplier="9">9x</div>
+                            <div class="manhole"></div>
+                        </div>
+                        
+                        <!-- Vertical divider -->
+                        <div class="vertical-divider"></div>
+                        
+                        <!-- 15x Lane -->
+                        <div class="lane final-lane lane-15x">
+                            <div class="diamond">💎</div>
+                            <div class="golden-egg" data-multiplier="15">
+                                <div class="egg-glow"></div>
+                                <span class="egg-text">15x</span>
+                            </div>
+                            <div class="manhole-final"></div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 3: 6x + 9x + 15x -->
+                    <div class="game-screen screen-3">
+                        <!-- 6x Lane -->
+                        <div class="lane multiplier-lane lane-6x">
+                            <div class="diamond">💎</div>
+                            <div class="multiplier-circle" data-multiplier="6">6x</div>
+                            <div class="manhole"></div>
+                        </div>
+                        
+                        <!-- Vertical divider -->
+                        <div class="vertical-divider"></div>
+                        
+                        <!-- 9x Lane -->
+                        <div class="lane multiplier-lane lane-9x">
+                            <div class="diamond">💎</div>
+                            <div class="multiplier-circle" data-multiplier="9">9x</div>
+                            <div class="manhole"></div>
+                        </div>
+                        
+                        <!-- Vertical divider -->
+                        <div class="vertical-divider"></div>
+                        
+                        <!-- 15x Lane -->
+                        <div class="lane final-lane lane-15x">
+                            <div class="diamond">💎</div>
+                            <div class="golden-egg" data-multiplier="15">
+                                <div class="egg-glow"></div>
+                                <span class="egg-text">15x</span>
+                            </div>
+                            <div class="manhole-final"></div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 4: 9x + 15x -->
+                    <div class="game-screen screen-4">
+                        <!-- 9x Lane -->
+                        <div class="lane multiplier-lane lane-9x">
+                            <div class="diamond">💎</div>
+                            <div class="multiplier-circle" data-multiplier="9">9x</div>
+                            <div class="manhole"></div>
+                        </div>
+                        
+                        <!-- Vertical divider -->
+                        <div class="vertical-divider"></div>
+                        
+                        <!-- 15x Lane -->
+                        <div class="lane final-lane lane-15x">
+                            <div class="diamond">💎</div>
+                            <div class="golden-egg" data-multiplier="15">
+                                <div class="egg-glow"></div>
+                                <span class="egg-text">15x</span>
+                            </div>
+                            <div class="manhole-final"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Betting Interface -->
+        <div class="betting-interface">
+            <div class="bet-range">
+                <span class="min-label">MIN</span>
+                <span class="bet-amount">100</span>
+                <span class="max-label">MAX</span>
+            </div>
+
+            <div class="bet-buttons">
+                <button class="bet-btn active" data-bet="5">5 $</button>
+                <button class="bet-btn" data-bet="10">10 $</button>
+                <button class="bet-btn" data-bet="15">15 $</button>
+                <button class="bet-btn" data-bet="20">20 $</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="cash-out-btn">Encaisser</button>
+                <button class="play-btn" id="playBtn">Jouer</button>
+            </div>
+        </div>
+
+        <!-- Win Popup -->
+        <div class="win-popup" id="winPopup">
+            <div class="win-content">
+                <h2 class="win-title">GAGNÉ!</h2>
+                <div class="win-multiplier">15x</div>
+                <div class="win-amount">+ 1500$</div>
+                <button class="take-cash-btn" id="takeCashBtn">Récupérer vos gains</button>
+            </div>
+        </div>
+
+        <!-- Email Form -->
+        <div class="email-form" id="emailForm">
+            <div class="form-content">
+                <h3 class="form-title">Entrez le courrier et prenez le B. O. N. S. S.!</h3>
+                <div class="input-group">
+                    <input type="email" id="emailInput" placeholder="votre@email.com" required>
+                    <button class="submit-btn" id="submitBtn">Récupérer le Bonus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Production-ready initialization for Netlify
+        console.log('🚀 Starting game initialization...');
+        
+        let gameInitialized = false;
+        let initAttempts = 0;
+        const maxAttempts = 10;
+        
+        function safeInitGame() {
+            initAttempts++;
+            console.log(`🔄 Init attempt ${initAttempts}/${maxAttempts}`);
+            
+            if (gameInitialized) {
+                console.log('✅ Game already initialized');
+                return;
+            }
+            
+            if (initAttempts > maxAttempts) {
+                console.error('❌ Max init attempts reached');
+                return;
+            }
+            
+            // Check if all required elements exist
+            const playBtn = document.getElementById('playBtn');
+            const chicken = document.getElementById('chicken');
+            const road = document.getElementById('gameRoad');
+            
+            console.log('🔍 Checking elements:', {
+                playBtn: !!playBtn,
+                chicken: !!chicken,
+                road: !!road,
+                ChickenRoadGame: typeof ChickenRoadGame !== 'undefined'
+            });
+            
+            if (playBtn && chicken && road && typeof ChickenRoadGame !== 'undefined') {
+                try {
+                    console.log('🎮 Creating game instance...');
+                    window.chickenGame = new ChickenRoadGame();
+                    gameInitialized = true;
+                    console.log('✅ Game initialized successfully!');
+                    
+                    // Test click handler
+                    playBtn.addEventListener('click', function() {
+                        console.log('🖱️ Play button clicked!');
+                    });
+                    
+                } catch (error) {
+                    console.error('❌ Error creating game:', error);
+                    setTimeout(safeInitGame, 200);
+                }
+            } else {
+                console.log('⏳ Elements not ready, retrying...');
+                setTimeout(safeInitGame, 100);
+            }
+        }
+        
+        // Multiple initialization strategies
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', safeInitGame);
+        } else {
+            safeInitGame();
+        }
+        
+        window.addEventListener('load', safeInitGame);
+        setTimeout(safeInitGame, 100);
+        setTimeout(safeInitGame, 500);
+        setTimeout(safeInitGame, 1000);
+    </script>
+</body>
+</html>
